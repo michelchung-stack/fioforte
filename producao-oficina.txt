@@ -1,0 +1,22 @@
+PRODUCAO - ENTREGAS DA OFICINA
+Malharia Fio Forte - controle da costura
+ultimas 8 semanas
+
+data | modelo | cor | P | M | G
+-------------------------------------------
+16/06 | VE-104 | Azul Royal | 50 | 50 | 50
+18/06 | VE-133 | Preto | 50 | 50 | 50
+23/06 | VE-104 | Preto | 60 | 60 | 60
+26/06 | CJ-220 | Azul Royal | 45 | 45 | 45
+02/07 | VE-133 | Off White | 50 | 50 | 50
+07/07 | VE-104 | Off White | 55 | 55 | 55
+10/07 | CJ-220 | Preto | 48 | 48 | 48
+14/07 | VE-104 | Preto | 55 | 55 | 55
+17/07 | VE-133 | Azul Royal | 45 | 45 | 45
+21/07 | VE-104 | Off White | 60 | 60 | 60
+24/07 | CJ-220 | Off White | 50 | 50 | 50
+30/07 | VE-133 | Preto | 47 | 47 | 47
+04/08 | VE-104 | Preto | 52 | 52 | 52
+07/08 | CJ-220 | Preto | 48 | 48 | 48
+
+obs: a grade sai sempre completa, igual pros tres tamanhos.
