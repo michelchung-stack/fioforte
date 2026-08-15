@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prática 1 · Os números da Fio Forte</title>
+<style>
+:root{
+  --ground:#f6f5f2; --card:#ffffff; --linha:#e8e6e1; --linha-forte:#d9d5cd;
+  --tinta:#1a1918; --tinta-2:#5c5b56; --tinta-3:#8a8580;
+  --acento:#e8790c; --acento-fundo:#fdf1e4; --acento-borda:#f2c99b;
+  --ml:#ffe600; --ok:#2f7d5a;
+  --raio:12px; --sombra:0 1px 2px rgba(26,25,24,.05), 0 6px 18px rgba(26,25,24,.05);
+  --sans:"Segoe UI Variable Display","Segoe UI",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  --mono:ui-monospace,"Cascadia Mono","Consolas","SF Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ground:#141312; --card:#1d1b1a; --linha:#2e2b28; --linha-forte:#3d3936;
+    --tinta:#f2efe9; --tinta-2:#b3ada4; --tinta-3:#8a837a;
+    --acento:#ff9a3d; --acento-fundo:#2b1c0c; --acento-borda:#5a3a15;
+    --ok:#63b98f;
+    --sombra:0 1px 2px rgba(0,0,0,.4), 0 6px 18px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#141312; --card:#1d1b1a; --linha:#2e2b28; --linha-forte:#3d3936;
+  --tinta:#f2efe9; --tinta-2:#b3ada4; --tinta-3:#8a837a;
+  --acento:#ff9a3d; --acento-fundo:#2b1c0c; --acento-borda:#5a3a15;
+  --ok:#63b98f;
+  --sombra:0 1px 2px rgba(0,0,0,.4), 0 6px 18px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+body{
+  background:var(--ground); color:var(--tinta); font-family:var(--sans);
+  font-size:17px; line-height:1.55; margin:0;
+  padding:clamp(20px,5vw,56px) clamp(16px,4vw,32px) 72px;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:760px; margin:0 auto; display:flex; flex-direction:column; gap:28px}
+
+header{display:flex; flex-direction:column; gap:12px}
+.eyebrow{
+  font-size:12.5px; font-weight:600; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--acento);
+}
+h1{
+  font-size:clamp(30px,6.5vw,42px); line-height:1.1; margin:0; font-weight:700;
+  letter-spacing:-.022em; text-wrap:balance;
+}
+.sub{margin:0; color:var(--tinta-2); font-size:18px; max-width:60ch}
+.aviso{
+  background:var(--acento-fundo); border:1px solid var(--acento-borda);
+  border-radius:var(--raio); padding:14px 18px; font-size:16px; color:var(--tinta);
+}
+.aviso strong{font-weight:650}
+
+main{display:flex; flex-direction:column; gap:18px}
+.ficha{
+  background:var(--card); border:1px solid var(--linha); border-radius:var(--raio);
+  box-shadow:var(--sombra); padding:22px clamp(16px,3.5vw,26px);
+  display:flex; flex-direction:column; gap:16px;
+}
+.ficha-cab{display:flex; flex-direction:column; gap:5px}
+.fonte{
+  font-size:11.5px; font-weight:650; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--tinta-3);
+}
+.ficha h2{font-size:23px; margin:0; font-weight:650; letter-spacing:-.015em}
+.resumo{margin:2px 0 0; color:var(--tinta-2); font-size:16px}
+
+.colunas{
+  margin:0; padding:14px 16px; border:1px dashed var(--linha-forte);
+  border-radius:10px; display:flex; flex-direction:column; gap:9px;
+}
+.colunas-rot{
+  font-size:11.5px; font-weight:650; letter-spacing:.09em; text-transform:uppercase;
+  color:var(--tinta-3); margin-bottom:1px;
+}
+.col{display:flex; flex-wrap:wrap; gap:4px 10px; align-items:baseline}
+.col dt{font-family:var(--mono); font-size:13.5px; color:var(--acento); font-weight:600}
+.col dd{margin:0; font-size:15.5px; color:var(--tinta-2); flex:1 1 220px}
+
+.acoes{display:flex; flex-wrap:wrap; gap:10px; align-items:center}
+.btn{
+  font-family:inherit; font-size:15.5px; font-weight:600; cursor:pointer;
+  border-radius:9px; padding:11px 20px; border:1px solid transparent;
+  transition:transform .12s ease, background .15s ease, border-color .15s ease;
+}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible{outline:2px solid var(--acento); outline-offset:2px}
+.btn-1{background:var(--acento); color:#fff}
+.btn-1:hover{background:#cf6a09}
+.btn-1[data-feito="1"]{background:var(--ok)}
+.btn-2{background:transparent; color:var(--tinta); border-color:var(--linha-forte)}
+.btn-2:hover{border-color:var(--tinta-3)}
+.nome-arq{font-family:var(--mono); font-size:13px; color:var(--tinta-3); margin-left:auto}
+
+.previa summary{
+  cursor:pointer; font-size:14.5px; color:var(--tinta-2); font-weight:550;
+  padding:2px 0; width:fit-content;
+}
+.previa summary:focus-visible{outline:2px solid var(--acento); outline-offset:3px}
+.previa pre{
+  font-family:var(--mono); font-size:12.5px; line-height:1.65; margin:12px 0 0;
+  background:var(--ground); border:1px solid var(--linha); border-radius:9px;
+  padding:14px; overflow-x:auto; max-height:300px; overflow-y:auto;
+  font-variant-numeric:tabular-nums; white-space:pre;
+}
+
+footer{
+  display:flex; justify-content:space-between; align-items:baseline; gap:16px;
+  flex-wrap:wrap; border-top:1px solid var(--linha); padding-top:18px;
+  font-size:14px; color:var(--tinta-3);
+}
+.marca{font-weight:700; letter-spacing:.02em; color:var(--tinta-2)}
+.marca span{color:var(--acento)}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Imersão Programador de IA · Prática 1</div>
+    <h1>Os números da Malharia Fio Forte</h1>
+    <p class="sub">Quatro blocos: o contexto do negócio e três relatórios que vêm de lugares diferentes.
+       São os mesmos números pra sala toda.</p>
+    <div class="aviso"><strong>Não precisa baixar nada.</strong> Clique em <strong>Copiar</strong> e cole
+       direto na conversa. Baixar é opção — pra quem quiser guardar na pasta
+       <em>Minha Empresa — IA</em> que você criou de manhã.</div>
+  </header>
+
+  <main>
+  <article class="ficha" id="ficha-contexto">
+    <div class="ficha-cab">
+      <span class="fonte">Você mesmo</span>
+      <h2>Quem é a Fio Forte</h2>
+      <p class="resumo">O contexto do negócio. É o mesmo texto que você colou de manhã, com duas regras a mais no fim.</p>
+    </div>
+    
+    <div class="acoes">
+      <button class="btn btn-1" data-copiar="contexto">Copiar</button>
+      
+      <span class="nome-arq">contexto-fio-forte.txt</span>
+    </div>
+    <details class="previa">
+      <summary>Ver o conteúdo</summary>
+      <pre id="pre-contexto"></pre>
+    </details>
+  </article>
+  <article class="ficha" id="ficha-vendas">
+    <div class="ficha-cab">
+      <span class="fonte">Mercado Livre</span>
+      <h2>Vendas por peça</h2>
+      <p class="resumo">Vinte e sete peças diferentes, oito semanas de venda. Uma linha por peça.</p>
+    </div>
+    <dl class="colunas"><div class="colunas-rot">O que tem em cada coluna</div><div class="col"><dt>sku</dt><dd>o código da peça — junta modelo, cor e tamanho</dd></div><div class="col"><dt>modelo · cor · tamanho</dt><dd>repetidos em coluna própria, pra ele não precisar adivinhar nada</dd></div><div class="col"><dt>preco</dt><dd>quanto essa peça custa no Mercado Livre</dd></div><div class="col"><dt>sem1 … sem8</dt><dd>peças vendidas em cada uma das oito últimas semanas — sem1 é a mais antiga</dd></div></dl>
+    <div class="acoes">
+      <button class="btn btn-1" data-copiar="vendas">Copiar</button>
+      <button class="btn btn-2" data-baixar="vendas">Baixar arquivo</button>
+      <span class="nome-arq">vendas-mercadolivre.csv</span>
+    </div>
+    <details class="previa">
+      <summary>Ver o conteúdo</summary>
+      <pre id="pre-vendas"></pre>
+    </details>
+  </article>
+  <article class="ficha" id="ficha-estoque">
+    <div class="ficha-cab">
+      <span class="fonte">Upseller</span>
+      <h2>Estoque de hoje</h2>
+      <p class="resumo">Foto do estoque agora. Não tem histórico — é só a posição de hoje.</p>
+    </div>
+    <dl class="colunas"><div class="colunas-rot">O que tem em cada coluna</div><div class="col"><dt>sku</dt><dd>o mesmo código do arquivo de vendas — é por ele que os dois se conversam</dd></div><div class="col"><dt>quantidade</dt><dd>peças paradas hoje</dd></div></dl>
+    <div class="acoes">
+      <button class="btn btn-1" data-copiar="estoque">Copiar</button>
+      <button class="btn btn-2" data-baixar="estoque">Baixar arquivo</button>
+      <span class="nome-arq">estoque-hoje.csv</span>
+    </div>
+    <details class="previa">
+      <summary>Ver o conteúdo</summary>
+      <pre id="pre-estoque"></pre>
+    </details>
+  </article>
+  <article class="ficha" id="ficha-producao">
+    <div class="ficha-cab">
+      <span class="fonte">Planilha da oficina</span>
+      <h2>Produção entregue</h2>
+      <p class="resumo">O que a oficina costurou e entregou nas últimas oito semanas, lote por lote. Digitado à mão.</p>
+    </div>
+    <dl class="colunas"><div class="colunas-rot">O que tem em cada coluna</div><div class="col"><dt>data</dt><dd>dia em que a oficina entregou o lote</dd></div><div class="col"><dt>modelo · cor</dt><dd>o que foi costurado</dd></div><div class="col"><dt>P · M · G</dt><dd>peças produzidas em cada tamanho</dd></div><div class="col"><dt>(não tem valor)</dt><dd>é controle de costura, não de custo — nenhum preço aparece aqui</dd></div></dl>
+    <div class="acoes">
+      <button class="btn btn-1" data-copiar="producao">Copiar</button>
+      <button class="btn btn-2" data-baixar="producao">Baixar arquivo</button>
+      <span class="nome-arq">producao-oficina.txt</span>
+    </div>
+    <details class="previa">
+      <summary>Ver o conteúdo</summary>
+      <pre id="pre-producao"></pre>
+    </details>
+  </article>
+  </main>
+
+  <footer>
+    <span>Malharia Fio Forte é uma empresa fictícia. Os números foram criados para esta aula.</span>
+    <span class="marca">R<span>2</span> GROWTH</span>
+  </footer>
+</div>
+
+<script>
+const D = {"contexto": {"txt": "Sou dono da Malharia Fio Forte. Fabricamos malharia feminina — conjuntos, vestidos e cardigãs, uns 20 modelos ativos, ticket médio de R$ 79; a costura é com oficinas parceiras. Vendemos nos marketplaces: Mercado Livre (metade das vendas), Shopee e Shein. Somos eu, minha esposa e dois funcionários — eu cuido de compras e precificação, ela cuida da produção e dos anúncios. Faturamos R$ 500 mil por mês; a meta é R$ 1 milhão até dezembro, sem sacrificar a margem, que hoje é apertada. Uso Upseller e planilhas. Alta temporada: inverno e Natal. Minha maior dor: organizar processos e ter controle dos números. Respostas: direto, com números, português simples sem jargão, e sempre me diga o que fazer com a informação. Número importante: confere comigo antes de concluir.\n\nNesta análise vamos olhar só o Mercado Livre, e só os três modelos campeões. Duas regras do meu negócio: eu pago a oficina à vista, e só recebo do Mercado Livre trinta dias depois da venda.", "arq": "contexto-fio-forte.txt"}, "vendas": {"txt": "sku,modelo,cor,tamanho,preco,sem1,sem2,sem3,sem4,sem5,sem6,sem7,sem8\nVE-104-AZ-P,Conjunto Trama Canelado,Azul Royal,P,99.00,5,5,5,5,5,5,5,5\nVE-104-AZ-M,Conjunto Trama Canelado,Azul Royal,M,99.00,25,24,26,25,0,0,0,0\nVE-104-AZ-G,Conjunto Trama Canelado,Azul Royal,G,99.00,30,28,32,30,0,0,0,0\nVE-104-PT-P,Conjunto Trama Canelado,Preto,P,99.00,4,4,4,4,4,4,4,4\nVE-104-PT-M,Conjunto Trama Canelado,Preto,M,99.00,19,18,20,19,20,17,20,18\nVE-104-PT-G,Conjunto Trama Canelado,Preto,G,99.00,22,21,23,22,23,20,24,21\nVE-104-OF-P,Conjunto Trama Canelado,Off White,P,99.00,2,2,2,2,2,2,2,2\nVE-104-OF-M,Conjunto Trama Canelado,Off White,M,99.00,13,12,14,13,13,12,14,12\nVE-104-OF-G,Conjunto Trama Canelado,Off White,G,99.00,15,14,16,15,15,14,16,14\nVE-133-AZ-P,Vestido Malha Canelada,Azul Royal,P,79.00,2,2,2,2,2,2,2,2\nVE-133-AZ-M,Vestido Malha Canelada,Azul Royal,M,79.00,10,10,11,10,10,9,11,9\nVE-133-AZ-G,Vestido Malha Canelada,Azul Royal,G,79.00,13,12,14,13,13,12,14,12\nVE-133-PT-P,Vestido Malha Canelada,Preto,P,79.00,2,2,2,2,3,2,3,2\nVE-133-PT-M,Vestido Malha Canelada,Preto,M,79.00,13,12,14,13,17,16,18,16\nVE-133-PT-G,Vestido Malha Canelada,Preto,G,79.00,15,14,16,15,20,18,21,18\nVE-133-OF-P,Vestido Malha Canelada,Off White,P,79.00,2,2,2,2,2,2,2,2\nVE-133-OF-M,Vestido Malha Canelada,Off White,M,79.00,8,8,8,8,8,7,9,8\nVE-133-OF-G,Vestido Malha Canelada,Off White,G,79.00,10,10,11,10,10,9,11,9\nCJ-220-AZ-P,Cardigã Trança,Azul Royal,P,89.00,1,1,1,1,1,1,1,1\nCJ-220-AZ-M,Cardigã Trança,Azul Royal,M,89.00,6,6,6,6,6,6,6,6\nCJ-220-AZ-G,Cardigã Trança,Azul Royal,G,89.00,8,8,8,8,8,7,9,8\nCJ-220-PT-P,Cardigã Trança,Preto,P,89.00,2,2,2,2,2,2,2,2\nCJ-220-PT-M,Cardigã Trança,Preto,M,89.00,8,8,8,8,8,7,9,8\nCJ-220-PT-G,Cardigã Trança,Preto,G,89.00,10,10,11,10,10,9,11,9\nCJ-220-OF-P,Cardigã Trança,Off White,P,89.00,1,1,1,1,1,1,1,1\nCJ-220-OF-M,Cardigã Trança,Off White,M,89.00,5,5,5,5,5,5,5,5\nCJ-220-OF-G,Cardigã Trança,Off White,G,89.00,6,6,6,6,6,6,6,6", "arq": "vendas-mercadolivre.csv"}, "estoque": {"txt": "sku;quantidade\nVE-104-AZ-P;180\nVE-104-AZ-M;0\nVE-104-AZ-G;0\nVE-104-PT-P;120\nVE-104-PT-M;35\nVE-104-PT-G;28\nVE-104-OF-P;85\nVE-104-OF-M;40\nVE-104-OF-G;32\nVE-133-AZ-P;60\nVE-133-AZ-M;25\nVE-133-AZ-G;18\nVE-133-PT-P;70\nVE-133-PT-M;20\nVE-133-PT-G;15\nVE-133-OF-P;55\nVE-133-OF-M;30\nVE-133-OF-G;22\nCJ-220-AZ-P;40\nCJ-220-AZ-M;22\nCJ-220-AZ-G;20\nCJ-220-PT-P;45\nCJ-220-PT-M;28\nCJ-220-PT-G;24\nCJ-220-OF-P;35\nCJ-220-OF-M;25\nCJ-220-OF-G;20", "arq": "estoque-hoje.csv"}, "producao": {"txt": "PRODUCAO - ENTREGAS DA OFICINA\nMalharia Fio Forte - controle da costura\nultimas 8 semanas\n\ndata | modelo | cor | P | M | G\n-------------------------------------------\n16/06 | VE-104 | Azul Royal | 50 | 50 | 50\n18/06 | VE-133 | Preto | 50 | 50 | 50\n23/06 | VE-104 | Preto | 60 | 60 | 60\n26/06 | CJ-220 | Azul Royal | 45 | 45 | 45\n02/07 | VE-133 | Off White | 50 | 50 | 50\n07/07 | VE-104 | Off White | 55 | 55 | 55\n10/07 | CJ-220 | Preto | 48 | 48 | 48\n14/07 | VE-104 | Preto | 55 | 55 | 55\n17/07 | VE-133 | Azul Royal | 45 | 45 | 45\n21/07 | VE-104 | Off White | 60 | 60 | 60\n24/07 | CJ-220 | Off White | 50 | 50 | 50\n30/07 | VE-133 | Preto | 47 | 47 | 47\n04/08 | VE-104 | Preto | 52 | 52 | 52\n07/08 | CJ-220 | Preto | 48 | 48 | 48\n\nobs: a grade sai sempre completa, igual pros tres tamanhos.", "arq": "producao-oficina.txt"}};
+
+for (const [id, o] of Object.entries(D)) {
+  const pre = document.getElementById("pre-" + id);
+  if (pre) pre.textContent = o.txt;
+}
+
+async function copiar(txt) {
+  try {
+    await navigator.clipboard.writeText(txt);
+    return true;
+  } catch (e) {
+    const ta = document.createElement("textarea");
+    ta.value = txt;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (e2) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+}
+
+document.addEventListener("click", async (ev) => {
+  const bc = ev.target.closest("[data-copiar]");
+  if (bc) {
+    const o = D[bc.dataset.copiar];
+    const rotulo = bc.textContent;
+    const ok = await copiar(o.txt);
+    bc.textContent = ok ? "Copiado — agora cole na conversa" : "Não deu — selecione em Ver o conteúdo";
+    bc.dataset.feito = ok ? "1" : "";
+    setTimeout(() => { bc.textContent = rotulo; bc.dataset.feito = ""; }, 2600);
+    return;
+  }
+  const bb = ev.target.closest("[data-baixar]");
+  if (bb) {
+    const o = D[bb.dataset.baixar];
+    const blob = new Blob([o.txt], {type: "text/plain;charset=utf-8"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = o.arq;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+  }
+});
+</script>
+
+</body>
+</html>
